@@ -26,6 +26,7 @@ def is_mouse_clicked(button: int) -> bool:
     return con.call('is_mouse_clicked', button)
 
 def get_mouse_position() -> Vec2i:
+    """ in image-space coordinates """
     return con.call('get_mouse_position')
 
 def get_mouse_position_ui() -> Vec2i:

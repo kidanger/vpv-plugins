@@ -169,7 +169,7 @@ def _build_svg(state: State, date_str: Optional[str]) -> str:
             )
 
     if state.hovered_label:
-        style = LABEL_STYLES[state.hovered_label]
+        style = LABEL_STYLES.get(state.hovered_label, ("white", "gray", "1.0"))
         fill, opacity = style
         parts.append(
             f'  <text display="absolute" x="8" y="40" font-size="36"'
@@ -244,6 +244,7 @@ def on_tick():
     if FIRST:
         FIRST = False
         if not LABEL_TEMPLATE:
+            print("geolabeler: $LABEL not set, plugin disabled", file=sys.stderr)
             return
         STATE = setup()
 
@@ -292,6 +293,12 @@ def on_tick():
         if api.is_key_pressed("l", repeat=False):
             pixels = state.labels.setdefault(date_str, {})
             pixels[px] = cycle_label(pixels.get(px))
+            _save_geojson(state, date_str)
+            state.svg_visible = True
+            svg_dirty = True
+        if api.is_key_pressed("m", repeat=False) and pixels.get(px) is None:
+            pixels = state.labels.setdefault(date_str, {})
+            pixels[px] = "OFF"
             _save_geojson(state, date_str)
             state.svg_visible = True
             svg_dirty = True
