@@ -62,7 +62,8 @@ def on_tick():
             hasall = False
             break
 
-    if hasall and seq.player.frame == frames[2]:
+    # Short sequences have no third frame to wait for after capture.
+    if hasall and (len(frames) < 3 or seq.player.frame == frames[2]):
         set_config('SCREENSHOT', oldconfigscreenshot)
         files = [FILES % i for i in range(1, len(frames)+1)]
         if seq.player.bouncy:
