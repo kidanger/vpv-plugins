@@ -62,7 +62,8 @@ def on_tick():
             hasall = False
             break
 
-    if hasall and seq.player.frame == frames[2]:
+    # continue for two more ticks, so that vpv has time to save the last screenshot
+    if hasall and seq.player.frame == frames[2 % len(frames)]:
         set_config('SCREENSHOT', oldconfigscreenshot)
         files = [FILES % i for i in range(1, len(frames)+1)]
         if seq.player.bouncy:
